@@ -1,10 +1,34 @@
 # opencode-aicodemirror-auth
 
-将 [AICodeMirror](https://www.aicodemirror.ai/) 接入 [Magpie](https://usemagpie.ai) / [OpenCode](https://opencode.ai)，在同一个 `aicodemirror` provider 中提供 **Claude、OpenAI、Gemini、Grok** 四族共 25 个模型。
+将 [AICodeMirror](https://www.aicodemirror.ai/) 接入 [Magpie](https://usemagpie.ai) / [OpenCode](https://opencode.ai)，在同一个 `aicodemirror` provider 中提供 **Claude、OpenAI、Gemini、Grok** 四族共 30 个模型。
 
 Claude 使用 Anthropic Messages，OpenAI、Gemini、Grok 统一使用官方 `/v1` Responses，无需全局切换协议。运行时依赖为零，AI SDK 由 Magpie 宿主提供。
 
-## 安装与登录
+## OpenCode v2
+
+在全局配置 `~/.config/opencode/opencode.jsonc` 的 `plugins` 数组中加入本仓库的绝对路径。也可以在项目的 `opencode.jsonc` 中配置。
+
+```json
+{
+  "plugins": ["/absolute/path/to/magpie-plugin-aicodemirror"]
+}
+```
+
+在 OpenCode 内运行 `/connect`，选择 **AICodeMirror** 并输入 API Key，再用 `/models` 选择模型。命令行也可以登录和调用模型：
+
+```sh
+opencode auth login aicodemirror-plugin --method key
+opencode models
+opencode run --model aicodemirror-plugin/gpt-6.1-sol '你好'
+```
+
+插件使用独立的 provider ID `aicodemirror-plugin`，可以与手动配置的 `aicodemirror` 并存。OpenCode 管理登录凭据，所有模型共用该连接。要使用国内优化线路，将上述数组中的插件路径替换成以下对象：
+
+```json
+{ "package": "/absolute/path/to/magpie-plugin-aicodemirror", "options": { "baseURL": "https://api.claudecode.net.cn" } }
+```
+
+## Magpie 安装与登录
 
 ```sh
 magpie plugin add opencode-aicodemirror-auth

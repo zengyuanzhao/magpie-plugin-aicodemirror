@@ -4,9 +4,14 @@
   "description": "Magpie / OpenCode provider plugin for AICodeMirror: Claude, OpenAI, Gemini and Grok",
   "type": "module",
   "main": "./index.mjs",
-  "exports": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./server": "./server.mjs"
+  },
   "files": [
     "index.mjs",
+    "catalog.mjs",
+    "server.mjs",
     "README.md",
     "LICENSE",
     "assets"
